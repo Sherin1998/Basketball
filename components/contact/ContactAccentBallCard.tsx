@@ -5,7 +5,7 @@ import { contactSupportVisual } from "@/lib/contact-data";
 import { gradients } from "@/lib/design-system";
 
 export function ContactAccentBallCard() {
-  const [ballSrc, setBallSrc] = useState(contactSupportVisual.src);
+  const [ballSrc, setBallSrc] = useState<string>(contactSupportVisual.src);
 
   return (
     <div className="relative flex min-h-[12rem] flex-1 overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-white via-surface to-white md:min-h-[14rem] md:rounded-3xl">

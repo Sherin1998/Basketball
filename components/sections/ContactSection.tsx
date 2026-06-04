@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { brand, colors, gradients } from "@/lib/design-system";
+import { colors, gradients } from "@/lib/design-system";
 import {
   contactEmails,
   contactFormFields,

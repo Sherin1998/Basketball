@@ -12,7 +12,7 @@ type ContactSupportPanelProps = {
 };
 
 export function ContactSupportPanel({ className = "" }: ContactSupportPanelProps) {
-  const [ballSrc, setBallSrc] = useState(contactSupportVisual.src);
+  const [ballSrc, setBallSrc] = useState<string>(contactSupportVisual.src);
 
   return (
     <aside
