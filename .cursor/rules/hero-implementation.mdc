@@ -1,0 +1,70 @@
+---
+description: Detailed hero DOM, timeline phases, and mobile fallback — reference when editing HeroSection
+globs: "**/HeroSection.tsx"
+alwaysApply: false
+---
+
+# Hero Implementation Reference
+
+## DOM structure
+
+```
+<section id="hero" className="hero-scroll-track">  <!-- tall spacer for scroll distance -->
+  <div className="hero-pin">  <!-- pinned viewport -->
+    <CourtLeft />   <!-- SVG, ~15–25% visible from left -->
+    <CourtRight />  <!-- SVG, mirrored -->
+    <HeroTypography lines={['ENGINEERED','FOR','CHAMPIONS']} />
+    <BallGroup>
+      <BasketballImage />  <!-- MotionPath target -->
+      <BallShadow />
+      <BallTrail />        <!-- optional, desktop only -->
+    </BallGroup>
+    <ScrollHint />
+  </div>
+  <svg className="sr-only or absolute opacity-0">  <!-- motion path -->
+    <path id="ball-path" />
+  </svg>
+</section>
+```
+
+## Scroll phases (scrubbed to path progress)
+
+| Progress | Behavior |
+|----------|----------|
+| 0–25% | Ball at left court; begin arc; "ENGINEERED" reveals |
+| 25–50% | Cross center; line 1 full opacity |
+| 50–75% | "FOR" reveals |
+| 75–100% | Right court; "CHAMPIONS" reveals; ball settles |
+
+## Typography reveal
+
+- Inactive: low opacity + `clip-path: inset(0 100% 0 0)` (or mask)
+- Active segment: full opacity + `inset(0 0 0 0)`
+- Tie each line’s timeline to path segment — no unrelated stagger
+
+## Ball depth cues
+
+- `scale` up at path apex, down near endpoints
+- Shadow: larger + softer at floor contact, smaller + sharper at apex
+- `autoRotate: true` on MotionPath
+
+## Mobile (`matchMedia`)
+
+- Shorter scroll track (~120vh)
+- Simpler path or fewer bounces
+- No trail
+- Courts as thinner edge strips if needed for layout
+
+## Reduced motion
+
+- No pin, no path animation
+- Ball centered above full visible headline stack
+- Optional: simple fade-in of lines on load (Framer or CSS)
+
+## Assets
+
+- `public/images/basketball.webp` (transparent)
+- `public/svg/court-lines.svg` (or inline SVG components)
+- Path coordinates authored in code or SVG — tune in DevTools
+
+Do not ship hero without testing Safari iOS scroll pin behavior.

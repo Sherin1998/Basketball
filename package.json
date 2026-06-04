@@ -1,0 +1,36 @@
+{
+  "name": "basketball",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\"",
+    "dev": "node scripts/dev.mjs",
+    "dev:fresh": "npm run clean && next dev --turbopack -p 3003",
+    "dev:win": "powershell -ExecutionPolicy Bypass -File scripts/start-dev.ps1",
+    "setup:win": "powershell -ExecutionPolicy Bypass -File scripts/setup-windows.ps1",
+    "build": "next build",
+    "start": "next start -p 3003",
+    "lint": "next lint",
+    "process-ball": "node scripts/knockout-ball-bg.mjs",
+    "split-products": "node scripts/split-product-grid.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^11.15.0",
+    "gsap": "^3.12.5",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^15.1.0",
+    "postcss": "^8",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  }
+}

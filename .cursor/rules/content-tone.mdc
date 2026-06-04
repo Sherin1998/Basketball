@@ -1,0 +1,41 @@
+---
+description: Copy tone, B2B messaging, and constants content guidelines
+globs: "**/lib/constants.ts"
+alwaysApply: false
+---
+
+# Content & Tone
+
+## Voice
+
+- Confident, precise, engineering-led — not hype-heavy retail
+- Speak to: academies, clubs, schools, distributors, retailers, pro players
+- Emphasize: manufacturing excellence, materials, consistency, certifications, bulk/partnership readiness
+
+## Avoid
+
+- Lorem ipsum, “Product 1”, “Coming soon”, filler stats
+- Generic superlatives without specifics (“best ever”, “amazing”)
+- Consumer-only slang; keep B2B trust
+
+## Section copy intent
+
+| Section | Focus |
+|---------|--------|
+| Hero | ENGINEERED FOR CHAMPIONS + one line subcopy on precision |
+| Trusted By | Partner/academy logos — monochrome treatment |
+| About | Heritage, factory standards, mission |
+| Products | SKUs: official game, training, youth — specs not fluff |
+| Technology | Materials, bladder, grip, inflation retention |
+| Manufacturing | QC steps, testing, hand/finish where true |
+| Why Us | Pillars: consistency, warranty/support, MOQ, lead times |
+| Stats | Realistic believable numbers (countries, balls/year, defect rate) |
+| Testimonials | Named roles + organizations |
+| FAQ | Shipping, MOQ, customization, warranties |
+| Contact | Org type dropdown, professional fields |
+
+## Constants structure
+
+Keep arrays typed: `products`, `processSteps`, `pillars`, `stats`, `testimonials`, `faqs`, `navItems`, `partnerLogos`.
+
+When brand name is unknown, use a consistent placeholder brand in one place only (e.g. `BRAND_NAME` constant) — never mixed names.

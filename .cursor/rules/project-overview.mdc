@@ -1,0 +1,80 @@
+---
+description: Premium basketball manufacturing website — project goals, stack, and global constraints
+alwaysApply: true
+---
+
+# Project: Premium Basketball Manufacturing Website
+
+## What we are building
+
+A high-end, award-caliber digital experience (Apple launch × Nike × Awwwards × sports-tech). NOT a generic corporate template.
+
+Communicate: precision engineering, professional performance, innovation, trust, manufacturing excellence.
+
+**Audience:** sports academies, clubs, schools, distributors, retailers, professional players.
+
+## Tech stack (required)
+
+- Next.js 15 (App Router)
+- TypeScript (strict)
+- Tailwind CSS
+- GSAP + ScrollTrigger + MotionPathPlugin (hero & scroll storytelling)
+- Framer Motion (micro-interactions, reveals, hovers — not hero path)
+
+## Forbidden
+
+- Three.js, Canvas animations, Lottie, heavy animation libraries
+- Generic corporate / stock-template look
+- Purple, neon, cheap gradients, excessive shadows
+- Placeholder/dummy sections, lorem ipsum, TODO stubs in shipped UI
+- Over-engineering, unrelated refactors, scope creep
+
+## Site structure (single page, anchor nav)
+
+1. Hero (GSAP centerpiece)
+2. Trusted By
+3. About
+4. Product Showcase
+5. Technology & Innovation
+6. Manufacturing Process
+7. Why Choose Us
+8. Statistics
+9. Testimonials
+10. FAQ
+11. Contact
+12. Footer
+
+## Folder architecture
+
+```
+app/           → layout, page, globals.css
+components/
+  ui/          → primitives only (Button, Container, Section, …)
+  layout/      → Header, Footer
+  motion/      → GSAP wrappers, Reveal, shared motion
+  sections/    → one file per section above
+hooks/         → useGSAP, useReducedMotion, useMediaQuery, …
+lib/           → gsap.ts, constants.ts, animations.ts, types.ts
+public/        → images, svg, fonts
+```
+
+## Design principles (non-negotiable)
+
+1. Premium before flashy
+2. Minimal before cluttered
+3. Motion with purpose — every animation supports storytelling
+4. Large typography, clean layouts, strong hierarchy
+5. White space is intentional
+6. White dominates; orange is hero accent; dark navy sparingly
+
+## Workflow
+
+- Match existing conventions in the repo before inventing new patterns
+- Minimize diff scope — only change what the task requires
+- Reuse `components/ui` and `lib/constants` — do not duplicate tokens or copy
+- Hero work: read `animation-gsap.mdc` before touching `HeroSection`
+- New sections: static layout + real copy first, then motion layer
+
+## Approval context
+
+Architecture was planned before implementation. Follow the phased plan: scaffold → design system + static sections → hero GSAP → scroll polish → contact/QA.

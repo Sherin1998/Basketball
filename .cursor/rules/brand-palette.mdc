@@ -1,0 +1,141 @@
+---
+description: Apex Sphere brand palette, visual hierarchy, and section-wise colors — premium minimal, orange used sparingly
+globs: "**/*.{tsx,ts,css}"
+alwaysApply: true
+---
+
+# Apex Sphere Brand Palette
+
+**Core principle:** The biggest strength is **clean premium white space**. Avoid making the site overly colorful. Top basketball brands (Nike, Wilson, Spalding, Molten, Jordan) use color sparingly and let the **product** stand out.
+
+**Primary theme:** White `#FFFFFF` · Deep Navy `#0F172A` · Basketball Orange `#F97316`  
+**Secondary theme:** Off White `#F8F8F6` · Silver `#C7CDD4`
+
+This feels: premium, athletic, modern, manufacturing-focused, trustworthy for B2B buyers. The orange **basketball** should remain the visual hero.
+
+---
+
+## Primary Colors
+
+| Purpose | Color | Hex |
+|---------|-------|-----|
+| Pure White | Main background | `#FFFFFF` |
+| Off White | Alternate sections | `#F8F8F6` |
+| Deep Navy | Headings | `#0F172A` |
+| Basketball Orange | Accent | `#F97316` |
+| Charcoal | Body text | `#374151` |
+
+Import from `lib/design-system.ts` / Tailwind tokens — **no ad-hoc hex** in components.
+
+---
+
+## Visual Hierarchy (70 / 20 / 10)
+
+### 70% White
+Hero, product sections, technology content areas (when not inverted).
+
+```css
+background: #FFFFFF;
+```
+
+### 20% Deep Navy
+Headings, footer, manufacturing emphasis.
+
+```css
+color: #0F172A;
+```
+
+### 10% Basketball Orange
+CTA buttons, hover, highlights, ball trails, stat numbers only.
+
+```css
+color: #F97316;
+```
+
+**Never:** purple, neon, loud multi-color bands, cheap gradients (except approved CTA gradient below).
+
+---
+
+## Section-wise Colors
+
+### Hero
+Almost perfect as-is.
+
+| Element | Hex |
+|---------|-----|
+| Background | `#FFFFFF` |
+| Text | `#0F172A` |
+| CTA | `#F97316` |
+| Ball | Natural basketball orange (asset) |
+
+**Optional polish (movement without clutter):**
+- Subtle **orange** center glow behind ball (not white): `radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%)`
+- Faint animated court lines: `opacity: 0.08`
+- Large background type e.g. “MADE TO PERFORM”: `opacity: 0.04`
+- Orange motion trail following ball bounce
+
+**Do not** add white gradient veils over courts or headline that wash out hoops/posts.
+
+### About
+- Background: `#FAFAF8`
+- Light grain texture, very subtle shadows
+
+### Products
+- Background: `#FFFFFF`
+- Cards: `#F8F8F6`
+- Hover border: `#F97316`
+
+### Technology
+Premium dark band — Apple + Tesla tone.
+
+| Element | Hex |
+|---------|-----|
+| Background | `#0F172A` |
+| Text | `#FFFFFF` |
+| Accent | `#F97316` |
+
+### Manufacturing
+```css
+background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F6 100%);
+```
+Blueprint patterns, manufacturing line animations (subtle).
+
+### Testimonials
+- Background: `#FFF7ED` (very light orange tint)
+- Cards: `#FFFFFF`
+
+### Footer
+| Element | Hex |
+|---------|-----|
+| Background | `#0B1220` |
+| Text | `#FFFFFF` |
+| Accent | `#F97316` |
+
+---
+
+## Premium Accent Colors (sparingly)
+
+| Name | Hex | Use |
+|------|-----|-----|
+| Metallic Silver | `#C7CDD4` | Specs, technology icons |
+| Warm Gold | `#D4A574` | Awards, certifications, premium lines |
+
+---
+
+## CTA Button Gradient
+
+```css
+background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+```
+
+Use for primary CTAs only — not section backgrounds.
+
+---
+
+## Implementation Checklist
+
+1. Tokens live in `lib/design-system.ts` and `tailwind.config.ts`.
+2. Sections use `components/ui/` (`Section`, `Button`, `Card`) — no one-off colors.
+3. Orange: CTAs, hovers, stats, trails — **not** large background fills.
+4. Photography: product on white/light gray, high contrast.
+5. Respect `prefers-reduced-motion` for hero trails and line animations.

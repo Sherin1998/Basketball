@@ -1,0 +1,63 @@
+---
+description: Next.js 15 App Router structure, components, hooks, and data patterns
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# Architecture
+
+## Routing
+
+- Single marketing page: `app/page.tsx` composes all sections in order
+- Section IDs for anchors: `#hero`, `#trusted-by`, `#about`, `#products`, `#technology`, `#manufacturing`, `#why-us`, `#stats`, `#testimonials`, `#faq`, `#contact`
+- `app/layout.tsx`: fonts (`next/font`), metadata, skip link, optional `GSAPProvider`
+
+## Section components
+
+One file per section under `components/sections/`:
+
+`HeroSection`, `TrustedBySection`, `AboutSection`, `ProductShowcaseSection`, `TechnologySection`, `ManufacturingSection`, `WhyChooseUsSection`, `StatisticsSection`, `TestimonialsSection`, `FAQSection`, `ContactSection`
+
+Footer and Header live in `components/layout/`.
+
+## Data & content
+
+- All copy, products, stats, FAQ, testimonials in `lib/constants.ts`
+- Shared types in `lib/types.ts`
+- No hardcoded paragraph strings inside section JSX — import from constants
+- No lorem ipsum — use real manufacturing / B2B tone
+
+## Reusable patterns
+
+```tsx
+// Section shell
+<Section id="about" aria-labelledby="about-heading" variant="default">
+  <Container>
+    <SectionHeader eyebrow="…" title="…" id="about-heading" />
+    …
+  </Container>
+</Section>
+```
+
+- `"use client"` only where needed (hero, motion, form interactivity, header scroll)
+- Keep server components default for static sections when possible
+
+## Imports
+
+- Absolute imports via `@/` alias
+- Sections import from `@/components/ui`, `@/lib/constants`, `@/hooks/*`
+- Never import GSAP in server components
+
+## Images
+
+- `next/image` with explicit `width`, `height`, `sizes`, `alt`
+- WebP/AVIF in `public/images/`
+- Basketball hero asset: transparent PNG/WebP, separate shadow element
+
+## New feature checklist
+
+1. Add types to `lib/types.ts` if needed
+2. Add content to `lib/constants.ts`
+3. Build UI with existing primitives
+4. Add motion in a second pass unless task is motion-only
+5. Wire nav link in `lib/constants.ts` nav array if new anchor

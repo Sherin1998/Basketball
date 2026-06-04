@@ -1,0 +1,68 @@
+---
+description: GSAP hero, ScrollTrigger, MotionPath, and motion division vs Framer
+globs: "**/{sections/HeroSection,motion/**,hooks/useGSAP*,lib/gsap*,lib/animations*}.{tsx,ts}"
+alwaysApply: false
+---
+
+# Animation Strategy
+
+## Division of labor
+
+| Tool | Use for |
+|------|---------|
+| **GSAP** | Hero ball path, scroll pin, scrub timelines, manufacturing timeline, stat count-up |
+| **Framer Motion** | Section reveals, stagger lists, hover lifts, mobile menu, form field entrance |
+| **CSS** | Trusted-by marquee, accordion height, header blur |
+
+Do NOT implement hero ball motion with Framer, Canvas, Three.js, or Lottie.
+
+## Hero section (centerpiece)
+
+**Concept:** Two basketball courts peek from left/right edges. Basketball travels between them on a realistic bounce arc. Large typography reveals progressively:
+
+```
+ENGINEERED
+FOR
+CHAMPIONS
+```
+
+**Requirements:**
+- White background
+- Ball is the hero object: rotation, dynamic shadow, motion trail, scale for depth
+- Typography above/below ball per design — lines reveal synced to ball progress (clip-path or mask)
+- `ScrollTrigger.pin` + `scrub: 1` on a tall scroll track (~200vh desktop, shorter on mobile)
+- `MotionPathPlugin` on hidden SVG path (Bezier, gravity-like arc)
+- `autoRotate` on ball; shadow scales opacity/blur with “height”
+- Trail: 2–3 lagged followers OR opacity streak — **disable on mobile and `prefers-reduced-motion`**
+
+## GSAP setup
+
+- Register plugins once in `lib/gsap.ts`: `ScrollTrigger`, `MotionPathPlugin`
+- All hero logic inside `useGSAP` with `gsap.context()` and revert on cleanup
+- Use `ScrollTrigger.matchMedia()` for desktop vs mobile timelines
+- Prefer `transform` and `opacity` only — avoid animating layout properties
+
+## Easing
+
+- UI: `power2.out`, `power3.inOut`
+- Ball path: custom Bezier — no gimmicky elastic bounce except at path endpoints
+
+## Global motion rules
+
+- One primary motion story per viewport
+- No random floating elements, excessive parallax, or decorative loops
+- `ScrollTrigger.batch()` for repeated below-fold reveals
+- Kill timelines on unmount — never leak ScrollTriggers
+
+## Reduced motion
+
+`useReducedMotion` must:
+- Skip pin/path/trail
+- Show static ball + full headline
+- Instant stat numbers, no marquee
+
+## Performance
+
+- Hero section: client component; consider dynamic import if needed for bundle
+- `will-change: transform` only during active scrub
+- No `scrub: 0` on hero (use `1` for smoothness)

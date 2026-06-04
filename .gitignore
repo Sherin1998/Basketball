@@ -1,0 +1,86 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.pnp.js
+
+# Next.js
+/.next/
+/out/
+/build
+.next
+out
+
+# Production / static export
+/dist
+
+# Local caches & temp
+.tmp/
+tmp/
+temp/
+.cache/
+.turbo/
+.swc/
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Debug & logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+logs/
+
+# Testing
+/coverage
+.nyc_output
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor / IDE (keep shared rules, ignore local IDE state)
+.idea/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Cursor — commit team rules, ignore local agent/cache noise
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+
+# Optional: large local-only assets (uncomment if you add raw exports here)
+# /assets/raw/
+# *.psd
+# *.zip

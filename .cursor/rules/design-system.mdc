@@ -1,0 +1,38 @@
+---
+description: Typography, layout, UI language — defers to brand-palette.mdc for colors
+globs: "**/*.{tsx,css,ts}"
+alwaysApply: false
+---
+
+# Design System
+
+**Colors & section themes:** See `brand-palette.mdc` (authoritative). Use tokens from `lib/design-system.ts` only.
+
+## Typography
+
+- **Display / H1–H2:** Bebas Neue — bold, tight line-height (0.9–0.95)
+- **Labels / H3:** Inter Tight, semibold
+- **Body:** Inter, charcoal `#374151`, line-height 1.6–1.7
+- `clamp()` for display — hero powerful on desktop, legible on mobile
+
+## Layout
+
+- Container: `max-w-container`, `px-4 md:px-8 lg:px-12`
+- Section rhythm: `py-section md:py-section-md lg:py-section-lg`
+- Editorial asymmetry over generic symmetric grids when it helps hierarchy
+
+## UI visual language
+
+- Flat UI; minimal shadows (hero ball shadow is the exception)
+- Courts/graphics: geometric lines, very low opacity — not clipart
+- Cards: light border, `surface` / `off-white` backgrounds — no glassmorphism stacks
+
+## Components
+
+Prefer `components/ui/`: `Container`, `Section`, `SectionHeader`, `Button`, `Badge`, `Card`, `Stat`, `Accordion`.
+
+## Responsive
+
+- Mobile-first, 44px touch targets
+- No hover-only critical actions
+- Test `100dvh` and safe areas on mobile hero

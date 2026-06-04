@@ -1,0 +1,13 @@
+# Basketball Manufacturing Website — Cursor Rules (legacy pointer)
+
+This project uses structured rules in `.cursor/rules/`. Prefer those files; they are authoritative.
+
+Quick reference:
+- Stack: Next.js 15, TypeScript, Tailwind, GSAP (hero), Framer Motion (UI motion)
+- Brand: See `.cursor/rules/brand-palette.mdc` — 70% white, 20% navy, 10% orange (#F97316), no purple/neon
+- Architecture: `components/{ui,layout,motion,sections}`, `hooks/`, `lib/`
+- Hero: GSAP ScrollTrigger + MotionPath — ball between courts, typography ENGINEERED / FOR / CHAMPIONS
+- No Three.js, Canvas hero, Lottie, lorem, or generic template patterns
+- Production-ready, accessible, mobile-first, reduced-motion support
+
+See `.cursor/rules/*.mdc` for full details.

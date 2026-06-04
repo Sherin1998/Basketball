@@ -1,0 +1,53 @@
+---
+description: TypeScript, accessibility, performance, and production code standards
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# Code Quality
+
+## TypeScript
+
+- Strict mode — no `any` without justified comment
+- Export prop types for reusable components
+- Prefer `interface` for public component props, `type` for unions/helpers
+
+## React / Next.js
+
+- Functional components only
+- Colocate section-specific subcomponents in same file only if < ~80 lines and not reused; otherwise split file
+- No dead code, commented-out blocks, or `console.log` in commits
+- Form: labeled inputs, client validation, accessible error messages
+
+## Accessibility
+
+- Semantic HTML: `header`, `main`, `footer`, `section`, `nav`
+- Each `Section` has `aria-labelledby` pointing to visible heading `id`
+- Skip to main content link in layout
+- Visible `:focus-visible` styles on all interactive elements
+- FAQ: button + `aria-expanded` + panel `id` association
+- Respect `prefers-reduced-motion` via hook — do not bypass
+
+## Performance
+
+- Lazy below-fold heavy client sections if bundle grows
+- Avoid layout thrashing in scroll handlers
+- Prefer CSS for marquee and simple transitions
+- Lighthouse-minded: minimal third-party scripts
+
+## Styling
+
+- Tailwind utility-first; extract repeated patterns to components, not arbitrary `@apply` piles
+- No inline `style={{}}` except dynamic values from animation (transform, clip-path)
+- Design tokens via `tailwind.config` — extend theme, don’t scatter hex
+
+## Git / scope
+
+- Do not commit `.env`, secrets, or credentials
+- Do not create commits unless user asks
+- Smallest correct diff; no drive-by refactors
+
+## Testing mindset
+
+- Manually verify: mobile hero fallback, iOS scroll pin, keyboard nav, orange contrast on small text
+- Cross-check section order matches sitemap intent in `project-overview.mdc`
